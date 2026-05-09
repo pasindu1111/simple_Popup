@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popup Example</title>
+
+    <style>
+        .popup{
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            background-color: rgba(0, 0, 0, 0.5);
+            top: 0;
+            left: 0;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup div{
+            background-color: beige;
+            border: 2px solid rgba(27, 27, 27, 0.8);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .hidden{
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>My User Interface</h2>
+
+    <p>Name : <span id="nameOutput"></span></p>
+    <p>Age : <span id="ageOutput"></span></p>
+
+    <button id="myBtn">Click Me</button>
+
+    <div class="popup hidden" id="namePopup">
+        <div>
+
+            <h2>What is your name ?</h2>
+            <input type="text" id="inputName">
+
+            <br><br>
+
+            <h2>What is your age ?</h2>
+            <input type="number" id="inputAge">
+
+            <br><br>
+            <hr>
+
+            <button onclick="takeName()">OK</button>
+            <button onclick="cancelNamePopup()">Cancel</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        const myBtn = document.getElementById('myBtn');
+        const namePopup = document.getElementById("namePopup");
+
+        const inputName = document.getElementById("inputName");
+        const inputAge = document.getElementById("inputAge");
+
+        myBtn.onclick = () => {
+            namePopup.classList.remove('hidden');
+            console.log('Clicked');
+        }
+
+        function cancelNamePopup(){
+
+            namePopup.classList.add('hidden');
+
+            inputName.value = "";
+            inputAge.value = "";
+        }
+
+        function takeName(){
+
+            document.getElementById('nameOutput').textContent = inputName.value;
+
+            document.getElementById('ageOutput').textContent = inputAge.value;
+
+            cancelNamePopup();
+        }
+
+    </script>
+
+</body>
+</html>
